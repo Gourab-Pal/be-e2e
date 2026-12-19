@@ -22,6 +22,7 @@ dependencies {
     implementation platform('io.rest-assured:rest-assured-bom:7.0.1')
     implementation 'io.rest-assured:rest-assured'
     testImplementation 'io.rest-assured:json-path-gpath'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.21.10'
 
     // TestNG
     testImplementation 'org.testng:testng:7.12.0'
