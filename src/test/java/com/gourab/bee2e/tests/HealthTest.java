@@ -7,8 +7,13 @@ import org.testng.annotations.Test;
 
 public class HealthTest {
 
-    private final HealthFactory healthFactory = new HealthFactory();
-    private final HealthValidator healthValidator = new HealthValidator();
+    private final HealthFactory healthFactory;
+    private final HealthValidator healthValidator;
+
+    public HealthTest() {
+        healthFactory = new HealthFactory();
+        healthValidator = new HealthValidator();
+    }
 
     @Test
     public void verifyApplicationHealth() {

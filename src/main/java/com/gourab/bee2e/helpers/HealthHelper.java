@@ -1,17 +1,14 @@
 package com.gourab.bee2e.helpers;
 
-import com.gourab.bee2e.config.Config;
 import com.gourab.bee2e.constants.Endpoints;
-import io.restassured.RestAssured;
-import io.restassured.http.ContentType;
+import com.gourab.bee2e.utils.RequestSpecFactory;
 import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
 
 public class HealthHelper {
 
     public Response getHealth() {
-        return RestAssured.given()
-                .baseUri(Config.BASE_URL)
-                .accept(ContentType.JSON)
+        return RequestSpecFactory.getDefaultRequestSpec()
                 .when()
                 .get(Endpoints.HEALTH);
     }
