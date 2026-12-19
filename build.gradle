@@ -1,0 +1,36 @@
+
+plugins {
+    id 'java'
+}
+
+group = 'com.gourab'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    // REST Assured
+    implementation platform('io.rest-assured:rest-assured-bom:7.0.1')
+    implementation 'io.rest-assured:rest-assured'
+    testImplementation 'io.rest-assured:json-path-gpath'
+
+    // TestNG
+    testImplementation 'org.testng:testng:7.12.0'
+}
+
+test {
+    useTestNG()
+
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+}
