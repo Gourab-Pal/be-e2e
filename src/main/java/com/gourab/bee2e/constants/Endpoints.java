@@ -4,7 +4,7 @@ public final class Endpoints {
 
     private Endpoints() {} // this restricts object creation of this class
 
-    public static final String HEALTH = "api/v1/health";
+    public static final String HEALTH = "/api/v1/health";
 
     // Authentication
     public static final String LOGIN = "/api/v1/auth/login";
