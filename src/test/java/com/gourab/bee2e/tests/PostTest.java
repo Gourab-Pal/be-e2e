@@ -43,7 +43,7 @@ public class PostTest {
 
     @Test(dataProvider = "validPostDataAdmin", dataProviderClass = PostDataProvider.class, dependsOnMethods = "verifyCreatePostForAdmin")
     public void verifyGetByPostIdForAdmin(int userId, String title, String body) {
-        Response response = postFactory.getPostByPostId(CommonConstants.ADMIN_USERNAME, adminCreatePostResponse);
+        Response response = postFactory.getPostByPostId(CommonConstants.ADMIN_USERNAME, adminCreatePostResponse.getPostId());
         postValidator.validateGetByPostIdResponse(response, adminCreatePostResponse.getPostId(), userId, title, body);
     }
 

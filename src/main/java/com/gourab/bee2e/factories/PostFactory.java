@@ -23,10 +23,10 @@ public class PostFactory {
         return postHelper.createPost(accessToken, request);
     }
 
-    public Response getPostByPostId(String username, PostResponse postResponse) {
+    public Response getPostByPostId(String username, String postId) {
         return postHelper.getPostByPostId(
                 TokenManager.getAccessToken(username),
-                postResponse.getPostId()
+                postId
         );
     }
 
