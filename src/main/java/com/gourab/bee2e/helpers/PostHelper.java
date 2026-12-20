@@ -15,4 +15,12 @@ public class PostHelper {
                 .when()
                 .post(Endpoints.POSTS);
     }
+
+    public Response getPostByPostId(String accessToken, String postId) {
+        return RequestSpecFactory.getDefaultRequestSpec()
+                .header("Authorization", "Bearer " + accessToken)
+                .pathParam("id", postId)
+                .when()
+                .get(Endpoints.POST_BY_ID);
+    }
 }

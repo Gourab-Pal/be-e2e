@@ -2,6 +2,7 @@ package com.gourab.bee2e.factories;
 
 import com.gourab.bee2e.helpers.PostHelper;
 import com.gourab.bee2e.models.request.PostRequest;
+import com.gourab.bee2e.models.response.PostResponse;
 import com.gourab.bee2e.utils.TokenManager;
 import io.restassured.response.Response;
 
@@ -19,5 +20,12 @@ public class PostFactory {
         String accessToken = TokenManager.getAccessToken(username);
 
         return postHelper.createPost(accessToken, request);
+    }
+
+    public Response getPostByPostId(String username, PostResponse postResponse) {
+        return postHelper.getPostByPostId(
+                TokenManager.getAccessToken(username),
+                postResponse.getPostId()
+        );
     }
 }

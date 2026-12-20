@@ -6,10 +6,10 @@ import java.util.UUID;
 
 public class PostDataProvider {
 
-    @DataProvider(name = "validPostData")
-    public static Object[][] validPostData() {
+    @DataProvider(name = "validPostDataAdmin")
+    public static Object[][] validPostDataAdmin() {
         return new Object[][] {
-                {1, "SDET API Automation" + UUID.randomUUID(), "This is a dummy post created by SDET admin user at " + System.currentTimeMillis()}
+                {1, "SDET API Automation", "This is a dummy post created by SDET admin user"}
         };
     }
 }

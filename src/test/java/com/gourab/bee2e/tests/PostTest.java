@@ -18,8 +18,7 @@ public class PostTest {
     private final PostFactory postFactory = new PostFactory();
     private final PostValidator postValidator = new PostValidator();
 
-    private PostResponse adminCreatePostResponse;
-    private PostResponse editorCreatePostResponse;
+    private PostResponse adminCreatePostResponse = null;
 
     @BeforeClass(alwaysRun = true)
     public void loginAsAdmin() {
@@ -36,9 +35,15 @@ public class PostTest {
         );
     }
 
-    @Test(dataProvider = "validPostData", dataProviderClass = PostDataProvider.class)
+    @Test(dataProvider = "validPostDataAdmin", dataProviderClass = PostDataProvider.class)
     public void verifyCreatePostForAdmin(int userId, String title, String body) {
         Response response = postFactory.createPost(CommonConstants.ADMIN_USERNAME, userId, title, body);
         adminCreatePostResponse = postValidator.validateCreatePostResponse(response, userId, title, body);
+    }
+
+    @Test(dataProvider = "validPostDataAdmin", dataProviderClass = PostDataProvider.class, dependsOnMethods = "verifyCreatePostForAdmin")
+    public void verifyGetByPostIdForAdmin(int userId, String title, String body) {
+        Response response = postFactory.getPostByPostId(CommonConstants.ADMIN_USERNAME, adminCreatePostResponse);
+        postValidator.validateGetByPostIdResponse(response, adminCreatePostResponse.getPostId(), userId, title, body);
     }
 }
