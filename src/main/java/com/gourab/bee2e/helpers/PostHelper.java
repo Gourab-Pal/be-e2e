@@ -34,4 +34,14 @@ public class PostHelper {
                 .when()
                 .patch(Endpoints.POST_BY_ID);
     }
+
+    public Response fullPostUpdate(String accessToken, PostRequest request, String postId) {
+        return RequestSpecFactory.getDefaultRequestSpec()
+                .header("Authorization", "Bearer " + accessToken)
+                .contentType(ContentType.JSON)
+                .pathParam("id", postId)
+                .body(request)
+                .when()
+                .put(Endpoints.POST_BY_ID);
+    }
 }

@@ -42,4 +42,19 @@ public class PostFactory {
                 postId
         );
     }
+
+    public Response fullPostUpdate(
+            String username,
+            int userId,
+            String title,
+            String body,
+            String postId
+    ) {
+        PostRequest request = new PostRequest(userId, title, body);
+        return postHelper.fullPostUpdate(
+                TokenManager.getAccessToken(username),
+                request,
+                postId
+        );
+    }
 }

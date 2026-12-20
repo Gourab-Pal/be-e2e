@@ -62,4 +62,19 @@ public class PostTest {
         );
         postValidator.validatePartialPostUpdate(response, updatedTitle);
     }
+
+    @Test(dataProvider = "validPostDataAdmin", dataProviderClass = PostDataProvider.class)
+    public void verifyFullPostUpdateForAdmin(int userId, String title, String body) {
+        PostResponse postResponse = createPost(CommonConstants.ADMIN_USERNAME, userId, title, body);
+        String updatedTitle = "updated post title at " + System.currentTimeMillis();
+        String updatedBody = "updated body content at " + System.currentTimeMillis();
+        Response response = postFactory.fullPostUpdate(
+                CommonConstants.ADMIN_USERNAME,
+                userId,
+                updatedTitle,
+                updatedBody,
+                postResponse.getPostId()
+        );
+        postValidator.validateFullPostUpdate(response, userId, postResponse.getPostId(), updatedTitle, updatedBody);
+    }
 }

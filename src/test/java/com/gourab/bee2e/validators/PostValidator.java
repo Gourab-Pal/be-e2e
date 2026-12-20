@@ -54,4 +54,21 @@ public class PostValidator {
         // validations
         Assert.assertEquals(postResponse.getTitle(), expectedTitle, "title update failed");
     }
+
+    public void validateFullPostUpdate(
+            Response response,
+            int expectedUserId,
+            String expectedPostId,
+            String expectedTitle,
+            String expectedBody
+    ) {
+        Assert.assertEquals(response.getStatusCode(), 200, "status code is not 200");
+        PostResponse postResponse = response.as(PostResponse.class);
+
+        // validation
+        Assert.assertEquals(postResponse.getUserId(), expectedUserId, "userid mismatch");
+        Assert.assertEquals(postResponse.getPostId(), expectedPostId, "post id mismatch");
+        Assert.assertEquals(postResponse.getTitle(), expectedTitle, "title mismatch");
+        Assert.assertEquals(postResponse.getBody(), expectedBody, "body mismatch");
+    }
 }
