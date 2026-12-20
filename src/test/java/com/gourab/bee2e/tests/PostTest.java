@@ -44,14 +44,14 @@ public class PostTest {
         createPost(CommonConstants.ADMIN_USERNAME, userId, title, body);
     }
 
-    @Test(dataProvider = "validPostDataAdmin", dataProviderClass = PostDataProvider.class, dependsOnMethods = "verifyCreatePostForAdmin")
+    @Test(dataProvider = "validPostDataAdmin", dataProviderClass = PostDataProvider.class)
     public void verifyGetByPostIdForAdmin(int userId, String title, String body) {
         PostResponse postResponse = createPost(CommonConstants.ADMIN_USERNAME, userId, title, body);
         Response response = postFactory.getPostByPostId(CommonConstants.ADMIN_USERNAME, postResponse.getPostId());
         postValidator.validateGetByPostIdResponse(response, postResponse.getPostId(), userId, title, body);
     }
 
-    @Test(dataProvider = "validPostDataAdmin", dataProviderClass = PostDataProvider.class, dependsOnMethods = "verifyCreatePostForAdmin")
+    @Test(dataProvider = "validPostDataAdmin", dataProviderClass = PostDataProvider.class)
     public void verifyPartialPostUpdateForAdmin(int userId, String title, String body) {
         PostResponse postResponse = createPost(CommonConstants.ADMIN_USERNAME, userId, title, body);
         String updatedTitle = "updated post title at " + System.currentTimeMillis();
