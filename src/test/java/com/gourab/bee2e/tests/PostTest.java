@@ -46,4 +46,15 @@ public class PostTest {
         Response response = postFactory.getPostByPostId(CommonConstants.ADMIN_USERNAME, adminCreatePostResponse);
         postValidator.validateGetByPostIdResponse(response, adminCreatePostResponse.getPostId(), userId, title, body);
     }
+
+    @Test(dependsOnMethods = "verifyCreatePostForAdmin")
+    public void verifyPartialPostUpdateForAdmin() {
+        String updatedTitle = "updated post title at " + System.currentTimeMillis();
+        Response response = postFactory.partialPostUpdate(
+                CommonConstants.ADMIN_USERNAME,
+                updatedTitle,
+                adminCreatePostResponse.getPostId()
+        );
+        adminCreatePostResponse = postValidator.validatePartialPostUpdate(response, updatedTitle);
+    }
 }

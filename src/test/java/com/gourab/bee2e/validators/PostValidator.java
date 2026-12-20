@@ -45,4 +45,14 @@ public class PostValidator {
 
         Assert.assertNotNull(response.jsonPath().getString("thumbnail"));
     }
+
+    public PostResponse validatePartialPostUpdate(Response response, String expectedTitle) {
+        Assert.assertEquals(response.getStatusCode(), 200, "status code is not 200");
+
+        PostResponse postResponse = response.as(PostResponse.class);
+
+        // validations
+        Assert.assertEquals(postResponse.getTitle(), expectedTitle, "title update failed");
+        return postResponse;
+    }
 }

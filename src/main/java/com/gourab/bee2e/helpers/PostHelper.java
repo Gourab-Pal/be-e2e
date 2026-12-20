@@ -1,6 +1,7 @@
 package com.gourab.bee2e.helpers;
 
 import com.gourab.bee2e.constants.Endpoints;
+import com.gourab.bee2e.models.request.PartialPostUpdateRequest;
 import com.gourab.bee2e.models.request.PostRequest;
 import com.gourab.bee2e.utils.RequestSpecFactory;
 import io.restassured.http.ContentType;
@@ -22,5 +23,15 @@ public class PostHelper {
                 .pathParam("id", postId)
                 .when()
                 .get(Endpoints.POST_BY_ID);
+    }
+
+    public Response partialPostUpdate(String accessToken, PartialPostUpdateRequest request, String postId) {
+        return RequestSpecFactory.getDefaultRequestSpec()
+                .header("Authorization", "Bearer " + accessToken)
+                .contentType(ContentType.JSON)
+                .pathParam("id", postId)
+                .body(request)
+                .when()
+                .patch(Endpoints.POST_BY_ID);
     }
 }
