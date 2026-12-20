@@ -18,7 +18,11 @@ public class PostTest {
     private final PostFactory postFactory = new PostFactory();
     private final PostValidator postValidator = new PostValidator();
 
-    private PostResponse adminCreatePostResponse = null;
+    // private helper to create post for test methods in this class
+    private PostResponse createPost(String username, int userId, String title, String body) {
+        Response response = postFactory.createPost(username, userId, title, body);
+        return postValidator.validateCreatePostResponse(response, userId, title, body);
+    }
 
     @BeforeClass(alwaysRun = true)
     public void loginAsAdmin() {
@@ -37,24 +41,25 @@ public class PostTest {
 
     @Test(dataProvider = "validPostDataAdmin", dataProviderClass = PostDataProvider.class)
     public void verifyCreatePostForAdmin(int userId, String title, String body) {
-        Response response = postFactory.createPost(CommonConstants.ADMIN_USERNAME, userId, title, body);
-        adminCreatePostResponse = postValidator.validateCreatePostResponse(response, userId, title, body);
+        createPost(CommonConstants.ADMIN_USERNAME, userId, title, body);
     }
 
     @Test(dataProvider = "validPostDataAdmin", dataProviderClass = PostDataProvider.class, dependsOnMethods = "verifyCreatePostForAdmin")
     public void verifyGetByPostIdForAdmin(int userId, String title, String body) {
-        Response response = postFactory.getPostByPostId(CommonConstants.ADMIN_USERNAME, adminCreatePostResponse.getPostId());
-        postValidator.validateGetByPostIdResponse(response, adminCreatePostResponse.getPostId(), userId, title, body);
+        PostResponse postResponse = createPost(CommonConstants.ADMIN_USERNAME, userId, title, body);
+        Response response = postFactory.getPostByPostId(CommonConstants.ADMIN_USERNAME, postResponse.getPostId());
+        postValidator.validateGetByPostIdResponse(response, postResponse.getPostId(), userId, title, body);
     }
 
-    @Test(dependsOnMethods = "verifyCreatePostForAdmin")
-    public void verifyPartialPostUpdateForAdmin() {
+    @Test(dataProvider = "validPostDataAdmin", dataProviderClass = PostDataProvider.class, dependsOnMethods = "verifyCreatePostForAdmin")
+    public void verifyPartialPostUpdateForAdmin(int userId, String title, String body) {
+        PostResponse postResponse = createPost(CommonConstants.ADMIN_USERNAME, userId, title, body);
         String updatedTitle = "updated post title at " + System.currentTimeMillis();
         Response response = postFactory.partialPostUpdate(
                 CommonConstants.ADMIN_USERNAME,
                 updatedTitle,
-                adminCreatePostResponse.getPostId()
+                postResponse.getPostId()
         );
-        adminCreatePostResponse = postValidator.validatePartialPostUpdate(response, updatedTitle);
+        postValidator.validatePartialPostUpdate(response, updatedTitle);
     }
 }
