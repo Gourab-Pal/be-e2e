@@ -1,10 +1,12 @@
 package com.gourab.bee2e.validators;
 
+import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import org.testng.Assert;
 
 public class HealthValidator {
 
+    @Step("Validate health API response")
     public void validateHealthResponse(Response response) {
         // 1. Validate HTTP status first
         Assert.assertEquals(response.getStatusCode(), 200, "Health API status code mismatch");

@@ -27,6 +27,10 @@ dependencies {
 
     // TestNG
     testImplementation 'org.testng:testng:7.12.0'
+
+    // Allure Java annotations
+    implementation platform('io.qameta.allure:allure-bom:3.2.0')
+    implementation 'io.qameta.allure:allure-java-commons'
 }
 
 test {
@@ -40,4 +44,8 @@ test {
 // Allure Reporting
 allure {
     version = "3.21.0"
+
+    adapter {
+        allureJavaVersion = "3.2.0"
+    }
 }
