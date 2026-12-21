@@ -44,4 +44,12 @@ public class PostHelper {
                 .when()
                 .put(Endpoints.POST_BY_ID);
     }
+
+    public Response deletePostByPostId(String accessToken, String postId) {
+        return RequestSpecFactory.getDefaultRequestSpec()
+                .header("Authorization", "Bearer " + accessToken)
+                .pathParam("id", postId)
+                .when()
+                .delete(Endpoints.POST_BY_ID);
+    }
 }

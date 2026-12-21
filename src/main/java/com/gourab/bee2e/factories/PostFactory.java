@@ -57,4 +57,11 @@ public class PostFactory {
                 postId
         );
     }
+
+    public Response deletePostByPostId(String username, String postId) {
+        return postHelper.deletePostByPostId(
+                TokenManager.getAccessToken(username),
+                postId
+        );
+    }
 }

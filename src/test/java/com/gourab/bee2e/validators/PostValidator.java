@@ -1,5 +1,6 @@
 package com.gourab.bee2e.validators;
 
+import com.gourab.bee2e.models.response.DeletePostResponse;
 import com.gourab.bee2e.models.response.PostResponse;
 import io.restassured.response.Response;
 import org.testng.Assert;
@@ -70,5 +71,18 @@ public class PostValidator {
         Assert.assertEquals(postResponse.getPostId(), expectedPostId, "post id mismatch");
         Assert.assertEquals(postResponse.getTitle(), expectedTitle, "title mismatch");
         Assert.assertEquals(postResponse.getBody(), expectedBody, "body mismatch");
+    }
+
+    public void validateDeletePost(
+            Response response,
+            String postId
+    ) {
+        Assert.assertEquals(response.getStatusCode(), 200, "status code is not 200");
+        DeletePostResponse deletePostResponse = response.as(DeletePostResponse.class);
+
+        // validation
+        Assert.assertTrue(deletePostResponse.getMessage().contains("deleted successfully"), "deleted successfully is not present");
+        Assert.assertEquals(deletePostResponse.getPostId(), postId, "deleted post id mismatch");
+        Assert.assertEquals(deletePostResponse.getResource(), "posts", "resource name mismatch");
     }
 }

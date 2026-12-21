@@ -77,4 +77,11 @@ public class PostTest {
         );
         postValidator.validateFullPostUpdate(response, userId, postResponse.getPostId(), updatedTitle, updatedBody);
     }
+
+    @Test(dataProvider = "validPostDataAdmin", dataProviderClass = PostDataProvider.class)
+    public void verifyDeleteByPostIdForAdmin(int userId, String title, String body) {
+        PostResponse postResponse = createPost(CommonConstants.ADMIN_USERNAME, userId, title, body);
+        Response response = postFactory.deletePostByPostId(CommonConstants.ADMIN_USERNAME, postResponse.getPostId());
+        postValidator.validateDeletePost(response, postResponse.getPostId());
+    }
 }
