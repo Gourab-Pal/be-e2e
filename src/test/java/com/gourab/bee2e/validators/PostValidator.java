@@ -2,11 +2,13 @@ package com.gourab.bee2e.validators;
 
 import com.gourab.bee2e.models.response.DeletePostResponse;
 import com.gourab.bee2e.models.response.PostResponse;
+import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import org.testng.Assert;
 
 public class PostValidator {
 
+    @Step("Validate post creation response")
     public PostResponse validateCreatePostResponse(
             Response response,
             int expectedUserId,
@@ -27,6 +29,7 @@ public class PostValidator {
         return postResponse;
     }
 
+    @Step("Validate post retrieval response")
     public void validateGetByPostIdResponse(
             Response response,
             String expectedPostId,
@@ -47,6 +50,7 @@ public class PostValidator {
         Assert.assertNotNull(response.jsonPath().getString("thumbnail"));
     }
 
+    @Step("Validate partial post update response")
     public void validatePartialPostUpdate(Response response, String expectedTitle) {
         Assert.assertEquals(response.getStatusCode(), 200, "status code is not 200");
 
@@ -56,6 +60,7 @@ public class PostValidator {
         Assert.assertEquals(postResponse.getTitle(), expectedTitle, "title update failed");
     }
 
+    @Step("Validate full post update response")
     public void validateFullPostUpdate(
             Response response,
             int expectedUserId,
@@ -73,6 +78,7 @@ public class PostValidator {
         Assert.assertEquals(postResponse.getBody(), expectedBody, "body mismatch");
     }
 
+    @Step("Validate post deletion response")
     public void validateDeletePost(
             Response response,
             String postId

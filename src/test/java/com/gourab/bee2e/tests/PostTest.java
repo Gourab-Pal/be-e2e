@@ -7,6 +7,7 @@ import com.gourab.bee2e.factories.PostFactory;
 import com.gourab.bee2e.models.response.PostResponse;
 import com.gourab.bee2e.validators.AuthValidator;
 import com.gourab.bee2e.validators.PostValidator;
+import io.qameta.allure.*;
 import io.restassured.response.Response;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
@@ -40,11 +41,23 @@ public class PostTest {
     }
 
     @Test(dataProvider = "validPostDataAdmin", dataProviderClass = PostDataProvider.class)
+    @Epic("Backend API Automation")
+    @Feature("Posts API")
+    @Story("Create a post")
+    @Description("Verify that an admin user can create a post successfully and that the response contains the expected post details.")
+    @Severity(SeverityLevel.NORMAL)
+    @Owner("QA Automation")
     public void verifyCreatePostForAdmin(int userId, String title, String body) {
         createPost(CommonConstants.ADMIN_USERNAME, userId, title, body);
     }
 
     @Test(dataProvider = "validPostDataAdmin", dataProviderClass = PostDataProvider.class)
+    @Epic("Backend API Automation")
+    @Feature("Posts API")
+    @Story("Retrieve a post by ID")
+    @Description("Verify that an admin user can retrieve an existing post by its ID and receive the expected post details.")
+    @Severity(SeverityLevel.NORMAL)
+    @Owner("QA Automation")
     public void verifyGetByPostIdForAdmin(int userId, String title, String body) {
         PostResponse postResponse = createPost(CommonConstants.ADMIN_USERNAME, userId, title, body);
         Response response = postFactory.getPostByPostId(CommonConstants.ADMIN_USERNAME, postResponse.getPostId());
@@ -52,6 +65,12 @@ public class PostTest {
     }
 
     @Test(dataProvider = "validPostDataAdmin", dataProviderClass = PostDataProvider.class)
+    @Epic("Backend API Automation")
+    @Feature("Posts API")
+    @Story("Partially update a post")
+    @Description("Verify that an admin user can partially update an existing post using PATCH and that the updated title is returned.")
+    @Severity(SeverityLevel.NORMAL)
+    @Owner("QA Automation")
     public void verifyPartialPostUpdateForAdmin(int userId, String title, String body) {
         PostResponse postResponse = createPost(CommonConstants.ADMIN_USERNAME, userId, title, body);
         String updatedTitle = "updated post title at " + System.currentTimeMillis();
@@ -64,6 +83,12 @@ public class PostTest {
     }
 
     @Test(dataProvider = "validPostDataAdmin", dataProviderClass = PostDataProvider.class)
+    @Epic("Backend API Automation")
+    @Feature("Posts API")
+    @Story("Fully update a post")
+    @Description("Verify that an admin user can fully update an existing post using PUT and that all updated post fields are returned correctly.")
+    @Severity(SeverityLevel.NORMAL)
+    @Owner("QA Automation")
     public void verifyFullPostUpdateForAdmin(int userId, String title, String body) {
         PostResponse postResponse = createPost(CommonConstants.ADMIN_USERNAME, userId, title, body);
         String updatedTitle = "updated post title at " + System.currentTimeMillis();
@@ -79,6 +104,12 @@ public class PostTest {
     }
 
     @Test(dataProvider = "validPostDataAdmin", dataProviderClass = PostDataProvider.class)
+    @Epic("Backend API Automation")
+    @Feature("Posts API")
+    @Story("Delete a post")
+    @Description("Verify that an admin user can delete an existing post successfully and that the response confirms deletion of the correct post.")
+    @Severity(SeverityLevel.NORMAL)
+    @Owner("QA Automation")
     public void verifyDeleteByPostIdForAdmin(int userId, String title, String body) {
         PostResponse postResponse = createPost(CommonConstants.ADMIN_USERNAME, userId, title, body);
         Response response = postFactory.deletePostByPostId(CommonConstants.ADMIN_USERNAME, postResponse.getPostId());

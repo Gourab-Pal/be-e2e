@@ -2,6 +2,7 @@ package com.gourab.bee2e.validators;
 
 import com.gourab.bee2e.models.response.AuthLoginResponse;
 import com.gourab.bee2e.models.response.AuthUserResponse;
+import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import org.testng.Assert;
 
@@ -9,6 +10,7 @@ import java.util.List;
 
 public class AuthValidator {
 
+    @Step("Validate login response and user permissions")
     public void validateLoginResponse(Response response, String expectedUsername, String expectedRole, List<String> expectedScopes) {
         Assert.assertEquals(response.getStatusCode(), 200, "Login failed");
 
