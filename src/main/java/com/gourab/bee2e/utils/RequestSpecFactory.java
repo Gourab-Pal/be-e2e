@@ -24,6 +24,7 @@ public final class RequestSpecFactory {
                                         .blacklistDefaultSensitiveHeaders()
                                         .blacklistHeader("Set-Cookie", "X-Playground-Identity")))
                 .filter(new RequestLoggingFilter())
-                .filter(new ResponseLoggingFilter());
+                .filter(new ResponseLoggingFilter())
+                .filter(new AllureHttpExchangeFilter());
     }
 }
