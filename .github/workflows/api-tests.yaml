@@ -49,6 +49,11 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      - name: Upload report for GitHub Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/reports/allure-report/allureReport/
+
   deploy-pages:
     name: Deploy Allure Report
     needs: api-tests
