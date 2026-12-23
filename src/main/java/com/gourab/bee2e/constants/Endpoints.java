@@ -1,7 +1,6 @@
 package com.gourab.bee2e.constants;
 
 public final class Endpoints {
-
     private Endpoints() {} // this restricts object creation of this class
 
     public static final String HEALTH = "/api/v1/health";
